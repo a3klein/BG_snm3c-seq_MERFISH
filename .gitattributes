@@ -1,0 +1,3 @@
+# Strip notebook outputs, execution counts and metadata on commit (https://github.com/srstevenson/nb-clean).
+# Setup: pip install nb-clean && git config filter.nb-clean.clean "nb-clean clean" && git config filter.nb-clean.required true
+*.ipynb filter=nb-clean

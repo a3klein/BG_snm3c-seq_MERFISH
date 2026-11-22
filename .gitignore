@@ -1,0 +1,99 @@
+# ---------------------------------------------------------------------------
+# Whitelist: hide every top-level entry, then re-include only what is published.
+# Add items one at a time. To publish part of a folder:
+#   !/revision/            re-include the folder
+#   /revision/*            hide everything inside it
+#   !/revision/ms_gradient/   re-include one subfolder (or a single file)
+# ---------------------------------------------------------------------------
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/pixi.toml
+!/pixi.lock
+
+# Step 0: image processing and its configuration
+!/00_image_processing/
+!/config/
+
+# Step 1: figure notebooks
+!/FIGURES/
+
+# Step 2: paper annotation chain (execute archive is excluded by *.tar below)
+!/01a_annotation/
+
+# Step 3: snm3C / HMBA -> MERFISH integration templates (run outputs are *.integration/)
+!/01b_integration/
+
+# Step 4: WM and matrix / striosome region calling
+!/02_regions/
+
+# Step 5: matrix / striosome compartment enrichment (genes)
+!/03_compartment_enrichment/
+
+# Step 6: mCH along the matrix-striosome axis
+!/04_ms_gradient/
+
+# Step 7: FS PTHLH-PVALB neurons, matrix vs striosome (Patch-seq data never published)
+!/05_fs_neurons/
+
+# ---------------------------------------------------------------------------
+# Never published, even inside a whitelisted folder.
+# Redundant with the whitelist on purpose; these come last so they win.
+# ---------------------------------------------------------------------------
+# data, outputs and run directories
+**/data/
+**/images/
+**/logs/
+**/execute/
+**/executed/
+**/lightning_logs/
+**/*.integration
+**/groups.txt
+/ldsc/
+/browser/
+/ve_analysis/
+/GraphicalAbstract/
+/methylation/data/
+/FIGURES/ccc.ipynb
+/.pixi/
+
+# data and figure file types
+*.h5ad
+*.h5
+*.h5mu
+*.loom
+*.zarr/
+*.parquet
+*.feather
+*.pkl
+*.pickle
+*.npy
+*.npz
+*.mtx
+*.rds
+*.RData
+*.gz
+*.zip
+*.tar
+*.tif
+*.tiff
+*.png
+*.jpg
+*.pdf
+*.svg
+
+# caches and local environment
+**/.ipynb_checkpoints/
+**/__pycache__/
+*.py[cod]
+.ruff_cache/
+.env
+.venv/
+.vscode/
+
+# local notes (never public)
+CLAUDE.md
+engineering_history.md
+scientific_findings.md
+.claude/
